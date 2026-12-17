@@ -1,0 +1,12 @@
+# Optional: a real PostgreSQL for development. Without it the server uses an in-memory database.
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: satcap
+      POSTGRES_PASSWORD: satcap
+      POSTGRES_DB: satcap
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+volumes:
+  pgdata:
