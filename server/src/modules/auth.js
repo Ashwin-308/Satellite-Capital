@@ -44,10 +44,19 @@ export default {
       if (typeof idToken !== 'string' || !idToken) throw new HttpError(400, 'A Firebase sign-in token is required.');
 
       let claims;
+
       try {
         claims = await firebaseAuth.verifyIdToken(idToken);
-      } catch {
-        throw new HttpError(401, 'Your Firebase session is invalid or expired. Please sign in again.');
+      } catch (error) {
+        console.error('Firebase token verification failed:', {
+          code: error.code,
+          message: error.message,
+        });
+
+        throw new HttpError(
+          401,
+          'Your Firebase session is invalid or expired. Please sign in again.'
+        );
       }
 
       const match = /^\+91(\d{10})$/.exec(claims.phone_number || '');
