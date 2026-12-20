@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   RecaptchaVerifier,
   sendEmailVerification,
@@ -98,6 +99,7 @@ export default function Login() {
 
   return (
     <main className="page narrow">
+      <Link className="login-back" to="/">← Back to satcap-able</Link>
       <h1>satcap-able</h1>
       <p className="muted">Crop loans assessed from satellite and income data.</p>
       {pendingLogin ? (
